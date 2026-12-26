@@ -22,7 +22,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="style.css?v=1001" />
+  <link rel="stylesheet" href="style.css?v=1002" />
 </head>
 
 <body class="font-grotesk">
@@ -57,18 +57,40 @@
             </div>
           </div>
 
+          <!-- BENTO GRID -->
           <div class="hero-visual-side">
-            <div class="hook-card-wrapper">
-              <div class="hook-card glass" id="hookCard">
-                <canvas id="hook-canvas"></canvas>
-                <div class="hook-content">
-                  <div class="hook-icon">⚡</div>
-                  <h3 class="hook-title">High-Impact</h3>
-                  <p class="hook-desc">Web Apps & E-Commerce</p>
-                  <div class="hook-tech">
-                    <span>SaaS</span><span>UI/UX</span><span>3D Web</span>
-                  </div>
+            <div class="bento-grid glass" id="bentoGrid">
+              <div class="bento-spotlight" id="bentoSpotlight" aria-hidden="true"></div>
+
+              <div class="bento-cell bento-cell--main">
+                <div class="bento-cell-head">
+                  <span class="bento-live"><span class="bento-live-dot"></span><span data-i18n="bento_live">Live Systems</span></span>
+                  <span class="bento-cell-icon" aria-hidden="true">🧠</span>
                 </div>
+                <h3 class="bento-cell-title" data-i18n="bento_ai_title">AI &amp; Computer Vision</h3>
+                <p class="bento-cell-desc" data-i18n="bento_ai_desc">Face Attendance • Car Color • Road Incident</p>
+              </div>
+
+              <div class="bento-cell">
+                <span class="bento-cell-icon" aria-hidden="true">⚙️</span>
+                <h3 class="bento-cell-title" data-i18n="bento_auto_title">Automotive Tech</h3>
+                <p class="bento-cell-desc" data-i18n="bento_auto_desc">Diga Scanner • Motor Sound</p>
+              </div>
+
+              <div class="bento-cell">
+                <span class="bento-cell-icon" aria-hidden="true">🛒</span>
+                <h3 class="bento-cell-title" data-i18n="bento_saas_title">SaaS &amp; Commerce</h3>
+                <p class="bento-cell-desc" data-i18n="bento_saas_desc">Bipli Cashier • Mini-Market • Stores</p>
+              </div>
+
+              <div class="bento-cell bento-cell--stat">
+                <span class="bento-stat-num" id="bentoCounter">16+</span>
+                <span class="bento-stat-label" data-i18n="bento_stat_projects">Production Systems</span>
+              </div>
+
+              <div class="bento-cell bento-cell--stat">
+                <span class="bento-stat-num">PWA</span>
+                <span class="bento-stat-label" data-i18n="bento_stat_stack">Real-time • RTL/LTR</span>
               </div>
             </div>
           </div>
@@ -148,7 +170,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
-  <script src="lang.js?v=1001"></script>
-  <script src="script.js?v=1001"></script>
+  <script src="lang.js?v=1002"></script>
+  <script src="script.js?v=1002"></script>
 </body>
 </html>
