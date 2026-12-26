@@ -19,7 +19,12 @@
     {id:8, category:"ecommerce", theme:"theme-8", label:"AUTO PARTS", url:"https://ishakdiga55-ops.github.io/Pi-ces-d-tach-es-automobiles/", titleKey:"p8_title", descKey:"p8_desc", tagKey:"p8_tag"},
     {id:9, category:"webapp", theme:"theme-9", label:"MINI MARKET", url:"https://ishakdiga55-ops.github.io/Mini-Market/#/merchant/m4", titleKey:"p9_title", descKey:"p9_desc", tagKey:"p9_tag"},
     {id:10, category:"webapp", theme:"theme-10", label:"BIPLI CASHIER", url:"https://bipli-1.onrender.com/cashier/", titleKey:"p10_title", descKey:"p10_desc", tagKey:"p10_tag"},
-    {id:11, category:"webapp", theme:"theme-11", label:"L'EQUIPE DU PROGRES", url:"https://ishakdiga55-ops.github.io/L-quipe-du-progr-s/#", titleKey:"p11_title", descKey:"p11_desc", tagKey:"p11_tag"}
+    {id:11, category:"webapp", theme:"theme-11", label:"L'EQUIPE DU PROGRES", url:"https://ishakdiga55-ops.github.io/L-quipe-du-progr-s/#", titleKey:"p11_title", descKey:"p11_desc", tagKey:"p11_tag"},
+    {id:12, category:"webapp", theme:"theme-1", label:"AI EMPLOYEE MONITOR", url:"https://ishakdiga55-ops.github.io/-ai-employee-monitor/", titleKey:"p12_title", descKey:"p12_desc", tagKey:"p12_tag"},
+    {id:13, category:"webapp", theme:"theme-2", label:"CAR COLOR COUNTER", url:"https://ishakdiga55-ops.github.io/car-color-counter/", titleKey:"p13_title", descKey:"p13_desc", tagKey:"p13_tag"},
+    {id:14, category:"webapp", theme:"theme-3", label:"ROAD INCIDENT MONITOR", url:"https://ishakdiga55-ops.github.io/road-incident-monitor/", titleKey:"p14_title", descKey:"p14_desc", tagKey:"p14_tag"},
+    {id:15, category:"webapp", theme:"theme-4", label:"MOTOR SOUND", url:"https://ishakdiga55-ops.github.io/motor-sound/", titleKey:"p15_title", descKey:"p15_desc", tagKey:"p15_tag"},
+    {id:16, category:"webapp", theme:"theme-5", label:"FACE ATTENDANCE KIOSK", url:"https://ishakdiga55-ops.github.io/face-attendance-kiosk/index.html", titleKey:"p16_title", descKey:"p16_desc", tagKey:"p16_tag"}
   ];
 
   let allProjects = [];
@@ -112,113 +117,79 @@
     }
   }
 
-  function init3DHook() {
-    const card = document.getElementById('hookCard');
-    const canvas = document.getElementById('hook-canvas');
-    if (!card || !canvas || PREFERS_REDUCED) return;
+  /* ============================================
+     BENTO GRID — Spotlight + Tilt + Counter
+     ============================================ */
+  function initBento() {
+    const grid = document.getElementById('bentoGrid');
+    const counter = document.getElementById('bentoCounter');
+    if (!grid) return;
+    if (PREFERS_REDUCED) return;
 
+    // 1) Spotlight follows pointer (works on mouse + touch)
+    grid.addEventListener('pointermove', (e) => {
+      const rect = grid.getBoundingClientRect();
+      grid.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      grid.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    });
+
+    // 2) Subtle 3D tilt on desktop only
     if (!IS_MOBILE) {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
+      grid.addEventListener('pointermove', (e) => {
+        const rect = grid.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -10;
-        const rotateY = ((x - centerX) / centerX) * 10;
-        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+        const cx = rect.width / 2;
+        const cy = rect.height / 2;
+        const rotX = ((y - cy) / cy) * -3.5;
+        const rotY = ((x - cx) / cx) * 3.5;
+        grid.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
       });
-      card.addEventListener('mouseleave', () => { card.style.transform = `rotateX(0) rotateY(0) scale(1)`; });
+      grid.addEventListener('pointerleave', () => {
+        grid.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
     }
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(50, card.offsetWidth / card.offsetHeight, 0.1, 100);
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    
-    camera.position.set(0, 0, 8);
+    // 3) Counter animation (16+)
+    if (counter) {
+      const target = 16;
+      let started = false;
+      const run = () => {
+        if (started) return;
+        started = true;
+        const duration = 1400;
+        const start = performance.now();
+        const tick = (now) => {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          counter.textContent = Math.round(target * eased) + '+';
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
 
-    function updateSize() {
-      const w = card.offsetWidth; const h = card.offsetHeight;
-      if (w > 0 && h > 0) {
-        renderer.setSize(w, h);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) { run(); io.disconnect(); }
+          });
+        }, { threshold: 0.4 });
+        io.observe(counter);
+      } else {
+        run();
       }
     }
-    updateSize();
-    setTimeout(updateSize, 200);
-
-    const particleCount = 70;
-    const radius = 2.5;
-    const positions = [];
-    const velocities = [];
-
-    for (let i = 0; i < particleCount; i++) {
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos((Math.random() * 2) - 1);
-      const r = radius * Math.cbrt(Math.random());
-      const x = r * Math.sin(phi) * Math.cos(theta);
-      const y = r * Math.sin(phi) * Math.sin(theta);
-      const z = r * Math.cos(phi);
-      positions.push(new THREE.Vector3(x, y, z));
-      velocities.push(new THREE.Vector3((Math.random()-0.5)*0.01, (Math.random()-0.5)*0.01, (Math.random()-0.5)*0.01));
-    }
-
-    const pointsGeometry = new THREE.BufferGeometry().setFromPoints(positions);
-    const pointsMaterial = new THREE.PointsMaterial({
-      color: 0x00d9ff, size: 0.12, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending
-    });
-    const pointsMesh = new THREE.Points(pointsGeometry, pointsMaterial);
-    scene.add(pointsMesh);
-
-    const lineGeometry = new THREE.BufferGeometry();
-    const linePositions = [];
-    const maxDistance = 1.8; 
-    for (let i = 0; i < particleCount; i++) {
-      for (let j = i + 1; j < particleCount; j++) {
-        const dist = positions[i].distanceTo(positions[j]);
-        if (dist < maxDistance) {
-          linePositions.push(positions[i].x, positions[i].y, positions[i].z);
-          linePositions.push(positions[j].x, positions[j].y, positions[j].z);
-        }
-      }
-    }
-    
-    lineGeometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
-    const lineMaterial = new THREE.LineBasicMaterial({
-      color: 0x22ff88, transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending
-    });
-    const linesMesh = new THREE.LineSegments(lineGeometry, lineMaterial);
-    scene.add(linesMesh);
-
-    const light = new THREE.PointLight(0x00d9ff, 2, 20); light.position.set(5, 5, 5); scene.add(light);
-
-    const neuralGroup = new THREE.Group();
-    neuralGroup.add(pointsMesh);
-    neuralGroup.add(linesMesh);
-    scene.add(neuralGroup);
-
-    function animateHook() {
-      requestAnimationFrame(animateHook);
-      neuralGroup.rotation.y += 0.003;
-      neuralGroup.rotation.x += 0.001;
-      renderer.render(scene, camera);
-    }
-    animateHook();
-
-    window.addEventListener('resize', updateSize);
   }
 
   function init() {
     loadProjects();
     initFilters();
     initModal();
-    init3DHook();
+    initBento();
 
     if (!PREFERS_REDUCED) {
       gsap.from('.hero-text-side > *', { y: 30, opacity: 0, duration: 0.8, stagger: 0.15, ease: 'power3.out' });
-      gsap.from('.hook-card-wrapper', { x: 50, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.3 });
+      gsap.from('.bento-grid', { x: 50, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.3 });
     }
 
     window.addEventListener('languageChanged', () => {
