@@ -9,5 +9,10 @@
   { "id": 8, "category": "ecommerce", "theme": "theme-8", "label": "AUTO PARTS", "url": "https://ishakdiga55-ops.github.io/Pi-ces-d-tach-es-automobiles/", "titleKey": "p8_title", "descKey": "p8_desc", "tagKey": "p8_tag" },
   { "id": 9, "category": "webapp", "theme": "theme-9", "label": "MINI MARKET", "url": "https://ishakdiga55-ops.github.io/Mini-Market/#/merchant/m4", "titleKey": "p9_title", "descKey": "p9_desc", "tagKey": "p9_tag" },
   { "id": 10, "category": "webapp", "theme": "theme-10", "label": "BIPLI CASHIER", "url": "https://bipli-1.onrender.com/cashier/", "titleKey": "p10_title", "descKey": "p10_desc", "tagKey": "p10_tag" },
-  { "id": 11, "category": "webapp", "theme": "theme-11", "label": "L'EQUIPE DU PROGRES", "url": "https://ishakdiga55-ops.github.io/L-quipe-du-progr-s/#", "titleKey": "p11_title", "descKey": "p11_desc", "tagKey": "p11_tag" }
+  { "id": 11, "category": "webapp", "theme": "theme-11", "label": "L'EQUIPE DU PROGRES", "url": "https://ishakdiga55-ops.github.io/L-quipe-du-progr-s/#", "titleKey": "p11_title", "descKey": "p11_desc", "tagKey": "p11_tag" },
+  { "id": 12, "category": "webapp", "theme": "theme-1", "label": "AI EMPLOYEE MONITOR", "url": "https://ishakdiga55-ops.github.io/-ai-employee-monitor/", "titleKey": "p12_title", "descKey": "p12_desc", "tagKey": "p12_tag" },
+  { "id": 13, "category": "webapp", "theme": "theme-2", "label": "CAR COLOR COUNTER", "url": "https://ishakdiga55-ops.github.io/car-color-counter/", "titleKey": "p13_title", "descKey": "p13_desc", "tagKey": "p13_tag" },
+  { "id": 14, "category": "webapp", "theme": "theme-3", "label": "ROAD INCIDENT MONITOR", "url": "https://ishakdiga55-ops.github.io/road-incident-monitor/", "titleKey": "p14_title", "descKey": "p14_desc", "tagKey": "p14_tag" },
+  { "id": 15, "category": "webapp", "theme": "theme-4", "label": "MOTOR SOUND", "url": "https://ishakdiga55-ops.github.io/motor-sound/", "titleKey": "p15_title", "descKey": "p15_desc", "tagKey": "p15_tag" },
+  { "id": 16, "category": "webapp", "theme": "theme-5", "label": "FACE ATTENDANCE KIOSK", "url": "https://ishakdiga55-ops.github.io/face-attendance-kiosk/index.html", "titleKey": "p16_title", "descKey": "p16_desc", "tagKey": "p16_tag" }
 ]
