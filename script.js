@@ -24,7 +24,8 @@
     {id:13, category:"webapp", theme:"theme-2", label:"CAR COLOR COUNTER", url:"https://ishakdiga55-ops.github.io/car-color-counter/", titleKey:"p13_title", descKey:"p13_desc", tagKey:"p13_tag"},
     {id:14, category:"webapp", theme:"theme-3", label:"ROAD INCIDENT MONITOR", url:"https://ishakdiga55-ops.github.io/road-incident-monitor/", titleKey:"p14_title", descKey:"p14_desc", tagKey:"p14_tag"},
     {id:15, category:"webapp", theme:"theme-4", label:"MOTOR SOUND", url:"https://ishakdiga55-ops.github.io/motor-sound/", titleKey:"p15_title", descKey:"p15_desc", tagKey:"p15_tag"},
-    {id:16, category:"webapp", theme:"theme-5", label:"FACE ATTENDANCE KIOSK", url:"https://ishakdiga55-ops.github.io/face-attendance-kiosk/index.html", titleKey:"p16_title", descKey:"p16_desc", tagKey:"p16_tag"}
+    {id:16, category:"webapp", theme:"theme-5", label:"FACE ATTENDANCE KIOSK", url:"https://ishakdiga55-ops.github.io/face-attendance-kiosk/index.html", titleKey:"p16_title", descKey:"p16_desc", tagKey:"p16_tag"},
+    {id:17, category:"ecommerce", theme:"theme-17", label:"MIX PARFUM", url:"https://ishakdiga55-ops.github.io/mix-parfum-/", titleKey:"p17_title", descKey:"p17_desc", tagKey:"p17_tag"}
   ];
 
   let allProjects = [];
@@ -126,7 +127,7 @@
     if (!grid) return;
     if (PREFERS_REDUCED) return;
 
-    // 1) Spotlight follows pointer (works on mouse + touch)
+    // 1) Spotlight follows pointer
     grid.addEventListener('pointermove', (e) => {
       const rect = grid.getBoundingClientRect();
       grid.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
@@ -150,9 +151,9 @@
       });
     }
 
-    // 3) Counter animation (16+)
+    // 3) Counter animation (17+)
     if (counter) {
-      const target = 16;
+      const target = 17;
       let started = false;
       const run = () => {
         if (started) return;
@@ -189,7 +190,7 @@
 
     if (!PREFERS_REDUCED) {
       gsap.from('.hero-text-side > *', { y: 30, opacity: 0, duration: 0.8, stagger: 0.15, ease: 'power3.out' });
-      gsap.from('.bento-grid', { x: 50, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.3 });
+      gsap.from('.bento-grid', { y: 30, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.3, clearProps: 'transform' });
     }
 
     window.addEventListener('languageChanged', () => {
